@@ -176,6 +176,12 @@ html{scroll-behavior:smooth}
 .chegou .coracao{font-size:34px;line-height:1;color:var(--ouro)}
 .chegou h2.chegou-titulo{font:400 clamp(54px,16vw,72px)/1.12 Script,cursive;color:var(--ouro);margin:16px 0 22px}
 .chegou-texto{font-size:21px;line-height:1.6;color:var(--oliva);font-weight:600}
+/* no dia 26 o cronômetro dos desafios dá lugar a este aviso */
+.liberado{max-width:420px;margin:28px auto 10px;padding:8px;border-radius:28px;background:var(--escuro);box-shadow:0 14px 30px rgba(63,69,44,.28)}
+.liberado>div{padding:30px 16px 34px;border:1px solid #e5cd9d;border-radius:21px;color:#f5f1ea;font-size:21px;line-height:1.55}
+.liberado .liberado-icone{font-size:52px;line-height:1.2}
+.liberado h2.liberado-titulo{font:400 clamp(44px,13vw,62px)/1.15 Script,cursive;color:#e5cd9d;margin:10px 0 18px}
+.liberado-frase{font-size:23px;font-weight:700;margin-bottom:14px}
 footer{padding-bottom:130px}
 footer .credito{font-size:14px;margin-top:22px}
 </style>
@@ -231,6 +237,12 @@ footer .credito{font-size:14px;margin-top:22px}
   <div class="contagem" id="contagem" hidden><p class="aviso">Os desafios começam em</p>
   <div class="relogio"><div><b id="ad">0</b><small>dias</small></div><div><b id="ah">0</b><small>horas</small></div><div><b id="am">0</b><small>min</small></div><div><b id="as">0</b><small>seg</small></div></div>
   <p class="aviso" id="bloqueio" role="status" style="margin-top:14px">Liberados no dia 26 de dezembro</p></div>
+  <div class="liberado" id="liberado" hidden><div>
+    <p class="liberado-icone" aria-hidden="true">📸</p>
+    <h2 class="liberado-titulo">Chegou o<br>grande momento!</h2>
+    <p class="liberado-frase">Você já pode<br>começar seus desafios.</p>
+    <p>Nos ajude a guardar<br>lembranças com<br>as suas selfies!</p>
+  </div></div>
   <p class="convite">São <strong>19 desafios</strong> que queremos ver de vocês!<br>Podem repetir quantas vezes quiserem.</p>
   <div id="lista"></div>
 </section>
@@ -348,7 +360,8 @@ function contar() {
   var chegou = a <= 0 || /[?&]previa=1/.test(location.search); // ?previa=1 mostra antes da data
   if ($('chegou').hidden === chegou) { $('chegou').hidden = !chegou; $('antes').hidden = chegou; }
   if (!chegou) mostrar(t, '');
-  $('contagem').hidden = a <= 0;
+  if ($('contagem').hidden !== chegou) $('contagem').hidden = chegou;
+  if ($('liberado').hidden === chegou) $('liberado').hidden = !chegou;
   $('lista').classList.toggle('trancado', a > 0);
   if (a > 0) mostrar(a, 'a');
 }
