@@ -8,13 +8,13 @@
 <meta name="supported-color-schemes" content="light">
 <meta property="og:title" content="Eliane &amp; Lucas · Missão Selfie">
 <meta property="og:description" content="Cumpra o desafio e envie sua selfie para os noivos!">
-<meta name="theme-color" content="#f5f1ea">
+<meta name="theme-color" content="#ffffff">
 <title>Eliane &amp; Lucas · Missão Selfie</title>
 <style>
 @font-face{font-family:Script;src:url(fontes/script.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Lora;src:url(fontes/lora-500.woff2) format('woff2');font-weight:400 500;font-display:swap}
 @font-face{font-family:Lora;src:url(fontes/lora-700.woff2) format('woff2');font-weight:600 700;font-display:swap}
-:root{color-scheme:only light;--papel:#f5f1ea;--tinta:#23211a;--oliva:#4a5030;--escuro:#3f452c;--ouro:#80602c;--linha:#d8d1bd}
+:root{color-scheme:only light;--papel:#ffffff;--tinta:#23211a;--oliva:#4a5030;--escuro:#3f452c;--ouro:#80602c;--linha:#d8d1bd}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--papel);color:var(--tinta);font:18px/1.55 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
@@ -144,6 +144,11 @@ header .botao{animation:pulsar 2.4s ease-in-out 2s infinite}
 dialog[open]{animation:subir .35s ease}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petala{display:none}.revelar{opacity:1;transform:none}}
 [hidden]{display:none!important}
+/* Samsung Internet: declarar regra para modo escuro mantendo as cores claras */
+@media (prefers-color-scheme:dark){
+:root,html,body,dialog{color-scheme:only light}
+html,body{background-color:#fff;color:#23211a}
+}
 </style>
 </head>
 <body>
