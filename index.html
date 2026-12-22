@@ -169,6 +169,7 @@ h2.menor{font-size:25px}
 .capa .acao .data{margin-top:22px;justify-content:center}
 .capa .acao{text-align:center}
 html{scroll-behavior:smooth}
+.convite{font-size:23px;line-height:1.5;margin:32px 0 6px}.convite strong{color:var(--oliva)}
 </style>
 </head>
 <body>
@@ -206,7 +207,7 @@ html{scroll-behavior:smooth}
 
 <section class="escuro" id="missao"><div class="faixa">
   <h2>Missão Selfie</h2><div class="folha"></div>
-  <p style="margin-bottom:28px">Agora é com você: ajude os noivos a guardar este dia cumprindo os desafios na festa.</p>
+  <p style="margin-bottom:28px">Vem participar com a gente! Queremos ver a festa pelos seus olhos, com muitas selfies e muitos sorrisos.</p>
   <h2 class="menor">Como participar</h2><div class="folha"></div>
   <ol class="passos"><li>Toque no desafio do seu papelzinho</li><li>Faça a selfie caprichando no sorriso</li><li>Envie direto para os noivos, sem precisar de cadastro</li></ol>
 </div></section>
@@ -217,7 +218,7 @@ html{scroll-behavior:smooth}
   <div class="contagem" id="contagem" hidden><p class="aviso">Os desafios começam em</p>
   <div class="relogio"><div><b id="ad">0</b><small>dias</small></div><div><b id="ah">0</b><small>horas</small></div><div><b id="am">0</b><small>min</small></div><div><b id="as">0</b><small>seg</small></div></div>
   <p class="aviso" id="bloqueio" role="status" style="margin-top:14px">Liberados no dia 26 de dezembro</p></div>
-  <p id="placar" style="margin-top:30px"></p><div class="barra"><i id="barra"></i></div>
+  <p class="convite">São <strong>19 desafios</strong> que queremos ver de vocês!<br>Podem repetir quantas vezes quiserem.</p>
   <div id="lista"></div>
 </section>
 
@@ -262,7 +263,7 @@ var $ = function (id) { return document.getElementById(id); };
 function ler(k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } }
 function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-var feitas = ler('feitas', []), atual = 0, cartas = [], total = 0;
+var atual = 0, cartas = [], total = 0;
 grupos.forEach(function (g) {
   var h = document.createElement('h3'); h.textContent = g[0];
   var grade = document.createElement('div'); grade.className = 'grade';
@@ -276,13 +277,6 @@ grupos.forEach(function (g) {
   });
   $('lista').append(h, grade);
 });
-function placar() {
-  for (var n = 1; n <= total; n++) cartas[n].classList.toggle('feita', feitas.indexOf(n) > -1);
-  $('placar').textContent = feitas.length + ' de ' + total + ' desafios cumpridos';
-  $('barra').style.width = (100 * feitas.length / total) + '%';
-}
-placar();
-
 function limpar() {
   $('form').reset(); $('nome').value = ler('nome', '');
   $('previa').hidden = true; $('rotulo').textContent = '📷 Tirar ou escolher a selfie';
@@ -322,9 +316,8 @@ $('form').onsubmit = function (e) {
       .then(function (r) {
         if (!r.ok) throw new Error();
         guardar('nome', nome);
-        if (feitas.indexOf(n) < 0) feitas.push(n);
-        guardar('feitas', feitas); placar(); limpar(); carregarAlbum();
-        $('enviar').disabled = false; aviso('Selfie enviada! Obrigado ♥');
+        limpar(); carregarAlbum();
+        $('enviar').disabled = false; aviso('Selfie enviada! Pode mandar mais ♥');
       }).catch(falhou);
   };
   leitor.readAsDataURL(f);
