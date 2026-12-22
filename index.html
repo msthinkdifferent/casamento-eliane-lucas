@@ -142,7 +142,7 @@ header .botao{animation:pulsar 2.4s ease-in-out 2s infinite}
 .petala{position:fixed;top:-30px;width:18px;height:14px;border-radius:80% 0 80% 0;background:#dfae93;opacity:.9;pointer-events:none;z-index:5;animation:cair linear infinite}
 @keyframes cair{to{transform:translate(70px,110vh) rotate(420deg)}}
 dialog[open]{animation:subir .35s ease}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petala{display:none}.revelar{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*:not(.petala){animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}}
 [hidden]{display:none!important}
 /* Samsung Internet: declarar regra para modo escuro mantendo as cores claras */
 @media (prefers-color-scheme:dark){
@@ -384,6 +384,6 @@ for (var i = 0; i < 9; i++) {
   document.body.appendChild(p);
 }
 </script>
-<script src="claro.js?v=4"></script>
+<script src="claro.js?v=5"></script>
 </body>
 </html>

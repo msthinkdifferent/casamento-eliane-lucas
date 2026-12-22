@@ -206,7 +206,6 @@
   sujarTudo();
 
   // pétalas caindo, num canvas próprio por cima de tudo (fora do body, para não repintar o site)
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ceu = document.createElement('canvas'); ceu.setAttribute('aria-hidden', 'true');
   ceu.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:5';
   raiz.appendChild(ceu);
