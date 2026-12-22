@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><title>Teste de cores</title>
+<style>
+:root{color-scheme:only light}
+@media (prefers-color-scheme:dark){:root{color-scheme:only light}}
+body{margin:0;padding:16px;background:#fff;color:#23211a;font:700 20px/1.5 Georgia,serif;text-align:center}
+.c{border:2px solid #80602c;border-radius:14px;padding:18px 8px;margin-bottom:14px;background:#fff}
+p{margin:6px 0}
+.img{background:#fff url(img/branco.png)}
+.letra span{background:url(img/tinta.png);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c img{width:100%;display:block}
+</style></head><body>
+<p>Tire um print desta página inteira</p>
+<p>Teste 1</p><div class="c "><span>Selfie com os noivos<br>Fundo branco, letra escura</span></div>
+<p>Teste 2</p><div class="c img"><span>Selfie com os noivos<br>Fundo branco, letra escura</span></div>
+<p>Teste 3</p><div class="c img letra"><span>Selfie com os noivos<br>Fundo branco, letra escura</span></div>
+<p>Teste 4</p><div class="c "><img src="img/teste-imagem.png" alt="Teste em imagem"></div>
+</body></html>
