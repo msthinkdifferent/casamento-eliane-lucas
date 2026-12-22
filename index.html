@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Eliane &amp; Lucas · Missão Selfie">
+<meta property="og:description" content="Cumpra o desafio e envie sua selfie para os noivos!">
+<meta name="theme-color" content="#f5f1ea">
+<title>Eliane &amp; Lucas · Missão Selfie</title>
+<style>
+@font-face{font-family:Script;src:url(fontes/script.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;src:url(fontes/serif-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fontes/serif-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--papel:#f5f1ea;--tinta:#3b392e;--oliva:#656b47;--escuro:#3f452c;--ouro:#93703a;--linha:#d8d1bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:18px/1.55 Cormorant,Georgia,serif;text-align:center;overflow-x:hidden}
+.faixa{max-width:560px;margin:0 auto;padding:0 20px}
+header{position:relative;padding:74px 20px 40px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flor{position:absolute;top:0;width:min(46vw,300px);mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at top left,#000 48%,transparent 74%);mask-image:radial-gradient(ellipse at top left,#000 48%,transparent 74%)}
+.flor.e{left:0}.flor.d{right:0;-webkit-mask-image:radial-gradient(ellipse at top right,#000 48%,transparent 74%);mask-image:radial-gradient(ellipse at top right,#000 48%,transparent 74%)}
+.sobre{letter-spacing:.34em;text-transform:uppercase;font-size:13px;color:var(--oliva);font-weight:600}
+h1{font:400 clamp(62px,19vw,104px)/1 Script,cursive;color:var(--ouro);margin:18px 0 4px;position:relative}
+h1 span{display:block;font-size:.55em;line-height:.9}
+.arco{width:min(86vw,400px);aspect-ratio:4/5;margin:22px 0;border-radius:999px 999px 16px 16px;padding:8px;border:1px solid var(--ouro)}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;border-radius:999px 999px 10px 10px;display:block}
+.quadro{margin:30px auto 0;max-width:460px}
+.quadro img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:999px 999px 16px 16px;border:6px solid #fffdf9;box-shadow:0 14px 34px rgba(60,50,30,.18)}
+.quadro.reto img{border-radius:16px}
+.quadro figcaption{margin-top:14px;font-style:normal;color:var(--oliva)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto;padding:0 20px;align-items:start}
+.par .quadro{margin:0;width:100%}
+.par .quadro+.quadro{margin-top:44px}
+.data{display:flex;align-items:center;gap:16px;letter-spacing:.2em;text-transform:uppercase;font-size:14px}
+.data b{font-size:44px;line-height:1;font-weight:400;border:solid var(--linha);border-width:0 1px;padding:0 16px;letter-spacing:0}
+.botao{display:inline-block;background:var(--oliva);color:#fff;border:0;border-radius:99px;padding:15px 34px;font:600 16px Cormorant,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(63,69,44,.25)}
+.botao:disabled{opacity:.55}
+header .botao{margin-top:30px}
+section{padding:56px 0}
+h2{font:400 50px/1.15 Script,cursive;color:var(--ouro);margin-bottom:12px}
+.folha{width:120px;height:1px;background:var(--ouro);margin:0 auto 30px;position:relative}
+.folha:after{content:"";position:absolute;left:54px;top:-6px;width:12px;height:12px;background:var(--ouro);transform:rotate(45deg)}
+.relogio{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.relogio div{border:1px solid var(--linha);border-radius:99px 99px 12px 12px;padding:18px 0 10px;background:#fffdf9}
+.relogio b{display:block;font-size:30px;font-weight:400}
+.relogio small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--oliva)}
+.horas{display:grid;grid-template-columns:1fr 1fr;border:solid var(--linha);border-width:1px 0;margin-top:30px}
+.horas div{padding:22px 8px}.horas div+div{border-left:1px solid var(--linha)}
+.horas b{display:block;font-size:34px;font-weight:400}
+.escuro{background:var(--escuro);color:#f5f1ea}
+.escuro h2{color:#e5cd9d}
+.passos{list-style:none;display:grid;gap:14px;counter-reset:p}
+.passos li{counter-increment:p;border:1px solid rgba(245,241,234,.22);border-radius:14px;padding:18px}
+.passos li:before{content:counter(p);display:block;font:400 34px Script,cursive;color:#e5cd9d}
+.barra{height:8px;background:#e5dfce;border-radius:9px;overflow:hidden;margin:8px 0 30px}
+.barra i{display:block;height:100%;width:0;background:var(--ouro);transition:width .5s}
+h3{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--oliva);margin:30px 0 14px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.carta{background:#fffdf9;border:1px solid var(--linha);border-radius:80px 80px 14px 14px;padding:20px 12px 16px;font:400 17px/1.3 Cormorant,Georgia,serif;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:158px;transition:transform .15s,box-shadow .15s}
+.carta:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(60,50,30,.12)}
+.carta b{font:400 36px/1 Script,cursive;color:var(--ouro)}
+.carta.feita{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.carta.feita b{color:#fff}.carta.feita:after{content:"✓ enviada";font-size:13px;letter-spacing:.1em;margin-top:auto}
+dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-width:520px;max-height:92svh;padding:28px 22px calc(26px + env(safe-area-inset-bottom));background:var(--papel);color:var(--tinta);text-align:center}
+dialog::backdrop{background:rgba(30,28,20,.65)}
+.fechar{position:absolute;right:14px;top:10px;border:0;background:none;font-size:30px;color:var(--oliva);cursor:pointer}
+#titulo{font-size:23px;line-height:1.3;margin:6px 0 18px}
+input[type=text]{width:100%;padding:14px;border:1px solid var(--linha);border-radius:12px;background:#fffdf9;font:18px Cormorant,Georgia,serif;color:var(--tinta);text-align:center}
+#arquivo{position:absolute;opacity:0;width:1px;height:1px}
+.foto{display:block;border:2px dashed #a9a98b;border-radius:14px;padding:22px;margin:14px 0;cursor:pointer}
+#previa{width:100%;max-height:38svh;object-fit:contain;border-radius:12px;margin-bottom:14px}
+#status{margin-top:12px;min-height:26px}
+footer{position:relative;padding:60px 20px 70px}
+footer p{font-style:normal}footer .ass{font:400 44px Script,cursive;color:var(--ouro);margin-top:18px}
+.capa{display:flex;flex-direction:column;align-items:center;width:100%}
+.capa>:not(.flor){position:relative}
+#desafios{max-width:1100px}
+@media (min-width:900px){
+body{font-size:20px}
+.capa{display:grid;grid-template-columns:1fr 1.1fr;grid-template-areas:"nomes foto" "acao foto";column-gap:60px;max-width:1120px;align-items:center}
+.nomes{grid-area:nomes;align-self:end}.acao{grid-area:acao;align-self:start}
+.arco{grid-area:foto;width:min(100%,520px,68vh);justify-self:center}
+.par{gap:40px}
+h1{font-size:120px}
+.flor{width:340px}
+.acao .data{justify-content:center}
+.faixa{max-width:760px}
+#desafios{max-width:1100px}
+.passos{grid-template-columns:repeat(3,1fr)}
+.grade{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.carta{width:220px;min-height:190px}
+dialog{margin:auto;border-radius:24px}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="capa">
+  <img class="flor e" src="img/flor-esq.jpg" alt=""><img class="flor d" src="img/flor-dir.jpg" alt="">
+  <div class="nomes"><p class="sobre">Missão Selfie</p>
+  <h1>Eliane<span>&amp;</span>Lucas</h1></div>
+  <div class="arco"><img src="img/capa.jpg" alt="Eliane e Lucas"></div>
+  <div class="acao"><div class="data">Sábado <b>26</b> Dezembro</div>
+  <a class="botao" href="#desafios">Aceitar a missão</a></div>
+  </div>
+</header>
+
+<section class="faixa">
+  <h2>O grande dia</h2><div class="folha"></div>
+  <p>Depois de 8 anos compartilhando a vida, a casa e os sonhos, chegou o momento de celebrar.</p>
+  <figure class="quadro "><img src="img/lago.jpg" alt="Eliane e Lucas abraçados à beira do lago" loading="lazy" style="object-position:50% 50%"></figure>
+  <div class="relogio" id="relogio"><div><b id="d">0</b><small>dias</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div>
+  <div class="horas"><div><b>18:00</b>Cerimônia<br>MEVAM Ijuí</div><div><b>19:30</b>Jantar<br>Restaurante Confraria</div></div>
+</section>
+
+<section class="escuro"><div class="faixa">
+  <h2>Como participar</h2><div class="folha"></div>
+  <ol class="passos"><li>Toque no desafio do seu papelzinho</li><li>Faça a selfie caprichando no sorriso</li><li>Envie direto para os noivos, sem precisar de cadastro</li></ol>
+</div></section>
+
+<section class="faixa" id="desafios">
+  <h2>Os desafios</h2><div class="folha"></div>
+  <figure class="quadro reto"><img src="img/dunas.jpg" alt="Selfie dos noivos nas dunas" loading="lazy" style="object-position:50% 60%"><figcaption>Inspire-se na selfie dos noivos!</figcaption></figure>
+  <p id="placar" style="margin-top:30px"></p><div class="barra"><i id="barra"></i></div>
+  <div id="lista"></div>
+</section>
+
+<div class="par">
+  <figure class="quadro "><img src="img/praia.jpg" alt="Eliane e Lucas de mãos dadas na praia" loading="lazy" style="object-position:50% 70%"></figure>
+  <figure class="quadro "><img src="img/noiva.jpg" alt="Eliane no jardim" loading="lazy" style="object-position:50% 40%"></figure>
+</div>
+
+<footer>
+  <p>“Pois nada é impossível para Deus”<br>Lucas 1:37</p>
+  <p class="ass">Eliane &amp; Lucas</p>
+</footer>
+
+<dialog id="janela">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <p class="sobre" id="numero"></p>
+  <p id="titulo"></p>
+  <form id="form">
+    <input type="text" id="nome" maxlength="60" placeholder="Seu nome" autocomplete="name">
+    <label class="foto" for="arquivo" id="rotulo">📷 Tirar ou escolher a selfie</label>
+    <input type="file" id="arquivo" accept="image/*">
+    <img id="previa" alt="Prévia da sua selfie" hidden>
+    <button class="botao" id="enviar">Enviar aos noivos</button>
+    <p id="status" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+// Cole aqui o link /exec do Google Apps Script
+var URL_ENVIO = '';
+
+var grupos = [
+  ['Com os noivos', ['Selfie com os noivos','Selfie brindando com os noivos','Selfie fazendo careta com os noivos','Selfie com os noivos fazendo coração com as mãos']],
+  ['Brindes e comida', ['Selfie bebendo alguma coisa','Selfie brindando com alguém que você acabou de conhecer','Selfie com o seu doce favorito','Selfie dando aquela mordida no bolo ou no docinho']],
+  ['Com os convidados', ['Selfie com a sua mesa inteira','Selfie com o convidado mais novo da festa','Selfie com alguém vestindo a mesma cor que você','Selfie com alguém da família dos noivos','Selfie com quem te acompanha na festa']],
+  ['Pista de dança', ['Selfie na pista fazendo sua melhor pose de dança','Selfie com a galera cantando junto','Selfie pulando com os amigos']],
+  ['Para guardar de lembrança', ['Selfie mandando um beijo para os noivos','Selfie com a decoração que você mais gostou','Selfie com seu sorriso mais emocionado']]
+];
+var $ = function (id) { return document.getElementById(id); };
+function ler(k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } }
+function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+var feitas = ler('feitas', []), atual = 0, cartas = [], total = 0;
+grupos.forEach(function (g) {
+  var h = document.createElement('h3'); h.textContent = g[0];
+  var grade = document.createElement('div'); grade.className = 'grade';
+  g[1].forEach(function (texto) {
+    var n = ++total, c = document.createElement('button');
+    c.type = 'button'; c.className = 'carta';
+    c.innerHTML = '<b>' + n + '</b><span></span>';
+    c.querySelector('span').textContent = texto;
+    c.onclick = function () { abrir(n, texto); };
+    cartas[n] = c; grade.appendChild(c);
+  });
+  $('lista').append(h, grade);
+});
+function placar() {
+  for (var n = 1; n <= total; n++) cartas[n].classList.toggle('feita', feitas.indexOf(n) > -1);
+  $('placar').textContent = feitas.length + ' de ' + total + ' desafios cumpridos';
+  $('barra').style.width = (100 * feitas.length / total) + '%';
+}
+placar();
+
+function limpar() {
+  $('form').reset(); $('nome').value = ler('nome', '');
+  $('previa').hidden = true; $('rotulo').textContent = '📷 Tirar ou escolher a selfie';
+}
+function abrir(n, texto) {
+  atual = n; limpar(); $('status').textContent = '';
+  $('numero').textContent = 'Desafio ' + n; $('titulo').textContent = texto;
+  $('janela').showModal();
+}
+document.querySelector('.fechar').onclick = function () { $('janela').close(); };
+
+$('arquivo').onchange = function () {
+  if (!this.files[0]) return;
+  $('previa').src = URL.createObjectURL(this.files[0]); $('previa').hidden = false;
+  $('rotulo').textContent = 'Trocar a foto'; $('status').textContent = '';
+};
+
+$('form').onsubmit = function (e) {
+  e.preventDefault();
+  var f = $('arquivo').files[0], nome = $('nome').value.trim(), n = atual;
+  var aviso = function (t) { $('status').textContent = t; };
+  if (!nome) return aviso('Escreva o seu nome.');
+  if (!f) return aviso('Escolha a sua selfie.');
+  if (f.size > 20 * 1024 * 1024) return aviso('Foto muito pesada. Escolha outra de até 20 MB.');
+  if (!URL_ENVIO) return aviso('O envio ainda não foi ativado.');
+  $('enviar').disabled = true; aviso('Enviando... não feche esta página.');
+  var leitor = new FileReader();
+  var falhou = function () { $('enviar').disabled = false; aviso('Não foi possível enviar. Confira a internet e tente de novo.'); };
+  leitor.onerror = falhou;
+  leitor.onload = function () {
+    fetch(URL_ENVIO, { method: 'POST', body: JSON.stringify({ nome: nome, desafio: n, tipo: f.type, arquivo: f.name, dados: leitor.result.split(',')[1] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        guardar('nome', nome);
+        if (feitas.indexOf(n) < 0) feitas.push(n);
+        guardar('feitas', feitas); placar(); limpar();
+        $('enviar').disabled = false; aviso('Selfie enviada! Obrigado ♥');
+      }).catch(falhou);
+  };
+  leitor.readAsDataURL(f);
+};
+
+var festa = new Date('2026-12-26T18:00:00-03:00');
+function contar() {
+  var t = festa - new Date();
+  if (t <= 0) { $('relogio').hidden = true; return; }
+  $('d').textContent = Math.floor(t / 864e5); $('h').textContent = Math.floor(t / 36e5) % 24;
+  $('m').textContent = Math.floor(t / 6e4) % 60; $('s').textContent = Math.floor(t / 1e3) % 60;
+}
+contar(); setInterval(contar, 1000);
+</script>
+</body>
+</html>
