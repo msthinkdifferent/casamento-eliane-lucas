@@ -23,10 +23,10 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) som.pause(); else if (querTocar) som.play().catch(function () {});
   });
-  // Tela "Abrir convite": o toque libera o som em qualquer navegador.
+  // Tela de entrada: o toque libera o som em qualquer navegador.
   function telaDeEntrada() {
     var capa = document.createElement('button'), t = document.createElement('canvas'), raiz = document.documentElement;
-    capa.type = 'button'; capa.id = 'abrir'; capa.setAttribute('aria-label', 'Abrir convite');
+    capa.type = 'button'; capa.id = 'abrir'; capa.setAttribute('aria-label', 'Celebrar com a gente');
     capa.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:8;border:0;padding:0;background:none;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent';
     t.style.cssText = 'width:100%;height:100%'; capa.appendChild(t); raiz.appendChild(capa); raiz.style.overflow = 'hidden';
     function pintar() {
@@ -43,7 +43,7 @@
       c.font = nome + 'px Script, cursive'; c.fillText('Lucas', m, y + 214);
       c.fillStyle = '#23211a'; c.font = '600 18px Lora, Georgia, serif'; c.fillText('26 . 12 . 2026', m, y + 262);
       c.fillStyle = '#4a5030'; c.beginPath(); c.roundRect(m - 135, y + 292, 270, 64, 32); c.fill();
-      c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Abrir convite', m, y + 331);
+      c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Celebrar com a gente', m, y + 331);
     }
     pintar(); addEventListener('resize', pintar);
     if (document.fonts) Promise.all([document.fonts.load('40px Script'), document.fonts.load('700 20px Lora'), document.fonts.load('500 20px Lora')]).then(pintar);
