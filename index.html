@@ -236,7 +236,7 @@ footer .credito{font-size:14px;margin-top:22px}
   <figure class="quadro reto"><img src="img/dunas.jpg" alt="Selfie dos noivos nas dunas" loading="lazy" style="object-position:50% 60%"><figcaption>Inspire-se na selfie dos noivos!</figcaption></figure>
   <div class="contagem" id="contagem" hidden><p class="aviso">Os desafios começam em</p>
   <div class="relogio"><div><b id="ad">0</b><small>dias</small></div><div><b id="ah">0</b><small>horas</small></div><div><b id="am">0</b><small>min</small></div><div><b id="as">0</b><small>seg</small></div></div>
-  <p class="aviso" id="bloqueio" role="status" style="margin-top:14px">Liberados no dia 26 de dezembro</p></div>
+  <p class="aviso" id="bloqueio" role="status" style="margin-top:14px">Liberados no dia 26 de dezembro, às 18h</p></div>
   <div class="liberado" id="liberado" hidden><div>
     <p class="liberado-icone" aria-hidden="true">📸</p>
     <h2 class="liberado-titulo">Chegou o<br>grande momento!</h2>
@@ -249,7 +249,7 @@ footer .credito{font-size:14px;margin-top:22px}
 
 <section class="album">
   <h2>Nosso álbum</h2><div class="folha"></div>
-  <p id="vazio" style="margin-bottom:20px">As selfies aparecem aqui a partir do dia 26.</p>
+  <p id="vazio" style="margin-bottom:20px">As selfies aparecem aqui a partir do dia 26, às 18h.</p>
   <div id="album"></div>
 </section>
 
@@ -309,7 +309,7 @@ function limpar() {
 }
 function abrir(n, texto) {
   if (new Date() < ABRE) {
-    $('bloqueio').textContent = 'Ainda não começou! Volte no dia 26 ♥';
+    $('bloqueio').textContent = 'Ainda não começou! Os desafios abrem dia 26, às 18h ♥';
     return $('contagem').scrollIntoView({ block: 'center' });
   }
   atual = n; limpar(); $('status').textContent = '';
@@ -349,7 +349,8 @@ $('form').onsubmit = function (e) {
   leitor.readAsDataURL(f);
 };
 
-var ABRE = new Date('2026-12-26T00:00:00-03:00');
+var DIA = new Date('2026-12-26T00:00:00-03:00'); // o relógio vira "Chegou o grande dia"
+var ABRE = new Date('2026-12-26T18:00:00-03:00'); // liberam os desafios (igual no Codigo.gs)
 var festa = new Date('2026-12-26T18:00:00-03:00');
 function mostrar(t, p) {
   $(p + 'd').textContent = Math.floor(t / 864e5); $(p + 'h').textContent = Math.floor(t / 36e5) % 24;
@@ -357,11 +358,12 @@ function mostrar(t, p) {
 }
 function contar() {
   var t = festa - new Date(), a = ABRE - new Date();
-  var chegou = a <= 0 || /[?&]previa=1/.test(location.search); // ?previa=1 mostra antes da data
+  var previa = /[?&]previa=1/.test(location.search); // ?previa=1 mostra os avisos antes da data
+  var chegou = previa || new Date() >= DIA, liberado = previa || a <= 0;
   if ($('chegou').hidden === chegou) { $('chegou').hidden = !chegou; $('antes').hidden = chegou; }
   if (!chegou) mostrar(t, '');
-  if ($('contagem').hidden !== chegou) $('contagem').hidden = chegou;
-  if ($('liberado').hidden === chegou) $('liberado').hidden = !chegou;
+  if ($('contagem').hidden !== liberado) $('contagem').hidden = liberado;
+  if ($('liberado').hidden === liberado) $('liberado').hidden = !liberado;
   $('lista').classList.toggle('trancado', a > 0);
   if (a > 0) mostrar(a, 'a');
 }

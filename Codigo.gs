@@ -2,7 +2,7 @@
 var NOME_DA_PASTA = 'Fotos Casamento Eliane e Lucas';
 
 // Antes deste momento o envio fica bloqueado
-var ABRE = new Date('2026-12-26T00:00:00-03:00');
+var ABRE = new Date('2026-12-26T18:00:00-03:00');
 
 // Lista as selfies para o álbum do site
 function doGet() {
