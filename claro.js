@@ -204,4 +204,24 @@
   janela.addEventListener('close', sujarTudo);
   if (document.fonts) { document.fonts.ready.then(sujarTudo); document.fonts.addEventListener('loadingdone', sujarTudo); }
   sujarTudo();
+
+  // pétalas caindo, num canvas próprio por cima de tudo (fora do body, para não repintar o site)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ceu = document.createElement('canvas'); ceu.setAttribute('aria-hidden', 'true');
+  ceu.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:5';
+  raiz.appendChild(ceu);
+  var petalas = [];
+  for (var i = 0; i < 9; i++) petalas.push({ x: (i * 11 + Math.random() * 8) / 100, dura: 10 + Math.random() * 8, fase: Math.random() });
+  (function cair(agora) {
+    var w = raiz.clientWidth, h = innerHeight;
+    if (ceu.width !== Math.ceil(w * escala) || ceu.height !== Math.ceil(h * escala)) preparar(ceu, w, h);
+    var c = ceu.getContext('2d'); c.setTransform(escala, 0, 0, escala, 0, 0); c.clearRect(0, 0, w, h);
+    c.fillStyle = 'rgba(239,217,198,.85)';
+    petalas.forEach(function (p) {
+      var t = ((agora || 0) / 1000 / p.dura + p.fase) % 1;
+      c.save(); c.translate(p.x * w + 70 * t, -30 + (h * 1.1) * t); c.rotate(t * 420 * Math.PI / 180);
+      caixa(c, -7.5, -6, 15, 12, [12, 0, 12, 0]); c.fill(); c.restore();
+    });
+    requestAnimationFrame(cair);
+  })();
 })();
