@@ -23,6 +23,37 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) som.pause(); else if (querTocar) som.play().catch(function () {});
   });
+  // Toca ao abrir. Se o navegador bloquear, mostra a tela "Abrir convite" (um toque libera o som).
+  function telaDeEntrada() {
+    var capa = document.createElement('button'), t = document.createElement('canvas'), raiz = document.documentElement;
+    capa.type = 'button'; capa.id = 'abrir'; capa.setAttribute('aria-label', 'Abrir convite');
+    capa.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:8;border:0;padding:0;background:none;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent';
+    t.style.cssText = 'width:100%;height:100%'; capa.appendChild(t); raiz.appendChild(capa); raiz.style.overflow = 'hidden';
+    function pintar() {
+      if (!capa.parentNode) return;
+      var e = Math.min(window.devicePixelRatio || 1, 2.5), w = capa.clientWidth, h = capa.clientHeight, m = w / 2;
+      t.width = w * e; t.height = h * e;
+      var c = t.getContext('2d'); c.scale(e, e); c.textAlign = 'center';
+      c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#80602c'; c.lineWidth = 1; c.strokeRect(16, 16, w - 32, h - 32);
+      var y = h / 2 - 150, nome = Math.min(84, w * 0.2);
+      c.fillStyle = '#4a5030'; c.font = '700 17px Lora, Georgia, serif'; c.fillText('O CASAMENTO DE', m, y);
+      c.fillStyle = '#80602c'; c.font = nome + 'px Script, cursive'; c.fillText('Eliane', m, y + 92);
+      c.font = nome * 0.55 + 'px Script, cursive'; c.fillText('&', m, y + 140);
+      c.font = nome + 'px Script, cursive'; c.fillText('Lucas', m, y + 214);
+      c.fillStyle = '#23211a'; c.font = '600 18px Lora, Georgia, serif'; c.fillText('26 . 12 . 2026', m, y + 262);
+      c.fillStyle = '#4a5030'; c.beginPath(); c.roundRect(m - 135, y + 292, 270, 64, 32); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Abrir convite', m, y + 331);
+    }
+    pintar(); addEventListener('resize', pintar);
+    if (document.fonts) Promise.all([document.fonts.load('40px Script'), document.fonts.load('700 20px Lora'), document.fonts.load('500 20px Lora')]).then(pintar);
+    capa.onclick = function () {
+      querTocar = true; som.play().catch(function () {});
+      raiz.style.overflow = ''; raiz.removeChild(capa);
+    };
+  }
+  som.play().then(function () { querTocar = true; }).catch(function (erro) { if (erro.name === 'NotAllowedError') telaDeEntrada(); });
+
   desenhar(false);
   if (document.fonts) document.fonts.ready.then(function () { desenhar(!som.paused); });
 })();
