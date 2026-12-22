@@ -17,7 +17,25 @@
     botao.setAttribute('aria-label', tocando ? 'Pausar música' : 'Tocar música');
   }
   var querTocar = false;
-  botao.onclick = function () { if (som.paused) { querTocar = true; som.play().catch(function () {}); } else { querTocar = false; som.pause(); } };
+  // o aparelho lembra que a pessoa já entrou e se ela pausou a música
+  function lembrado(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lembrar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // sem a tela de entrada, a música começa no primeiro toque em qualquer lugar do site
+  var gestos = ['click', 'touchend', 'keydown'];
+  function primeiroToque(ev) { if (!botao.contains(ev.target)) tocar(); }
+  function esperarToque(liga) {
+    gestos.forEach(function (g) { document[liga ? 'addEventListener' : 'removeEventListener'](g, primeiroToque, true); });
+  }
+  function tocar() {
+    querTocar = true;
+    var p = som.play();
+    if (p) p.then(function () { esperarToque(false); }).catch(function () {});
+  }
+  botao.onclick = function () {
+    esperarToque(false);
+    if (som.paused) { lembrar('musica', 'ligada'); tocar(); }
+    else { lembrar('musica', 'pausada'); querTocar = false; som.pause(); }
+  };
   som.onplay = function () { desenhar(true); };
   som.onpause = function () { desenhar(false); };
   document.addEventListener('visibilitychange', function () {
@@ -65,11 +83,13 @@
     (function animar(agora) { if (capa.parentNode) { pintar(agora); requestAnimationFrame(animar); } })();
     if (document.fonts) { document.fonts.load('40px Script'); document.fonts.load('700 20px Lora'); }
     capa.onclick = function () {
-      querTocar = true; som.play().catch(function () {});
+      lembrar('entrou', '1'); lembrar('musica', 'ligada'); tocar();
       raiz.style.overflow = ''; raiz.removeChild(capa);
     };
   }
-  telaDeEntrada();
+  // a tela de entrada aparece só na primeira visita
+  if (!lembrado('entrou')) telaDeEntrada();
+  else if (lembrado('musica') !== 'pausada') { esperarToque(true); tocar(); }
 
   desenhar(false);
   if (document.fonts) document.fonts.ready.then(function () { desenhar(!som.paused); });
