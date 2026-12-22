@@ -23,7 +23,7 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) som.pause(); else if (querTocar) som.play().catch(function () {});
   });
-  // Toca ao abrir. Se o navegador bloquear, mostra a tela "Abrir convite" (um toque libera o som).
+  // Tela "Abrir convite": o toque libera o som em qualquer navegador.
   function telaDeEntrada() {
     var capa = document.createElement('button'), t = document.createElement('canvas'), raiz = document.documentElement;
     capa.type = 'button'; capa.id = 'abrir'; capa.setAttribute('aria-label', 'Abrir convite');
@@ -52,7 +52,7 @@
       raiz.style.overflow = ''; raiz.removeChild(capa);
     };
   }
-  som.play().then(function () { querTocar = true; }).catch(function (erro) { if (erro.name === 'NotAllowedError') telaDeEntrada(); });
+  telaDeEntrada();
 
   desenhar(false);
   if (document.fonts) document.fonts.ready.then(function () { desenhar(!som.paused); });
