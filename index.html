@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
-<meta property="og:title" content="Eliane &amp; Lucas · Missão Selfie">
-<meta property="og:description" content="Cumpra o desafio e envie sua selfie para os noivos!">
+<meta property="og:title" content="O casamento de Eliane &amp; Lucas">
+<meta property="og:description" content="Sábado, 26 de dezembro de 2026, em Ijuí.">
 <meta name="theme-color" content="#ffffff">
-<title>Eliane &amp; Lucas · Missão Selfie</title>
+<title>Eliane &amp; Lucas · 26.12.2026</title>
 <style>
 @font-face{font-family:Script;src:url(fontes/script.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Lora;src:url(fontes/lora-500.woff2) format('woff2');font-weight:400 500;font-display:swap}
@@ -158,30 +158,56 @@ html,body{background-color:#fff;color:#23211a}
 #album figcaption{padding:10px 8px 12px;font-size:15px;line-height:1.3}
 #album figcaption b{display:block;font-size:17px;overflow-wrap:anywhere}
 .album{padding:40px 16px;text-align:center}
+/* capa do casamento */
+.completo{font-size:15px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;margin-top:14px}
+.local{font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
+.botoes{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+header .botoes .botao{margin:0;min-width:270px;animation:none}
+.botao.contorno{background:transparent;color:var(--oliva);border:2px solid var(--oliva);box-shadow:none}
+.horas small{display:block;font-size:15px;line-height:1.5;margin-top:10px}
+h2.menor{font-size:25px}
+.capa .acao .data{margin-top:22px;justify-content:center}
+.capa .acao{text-align:center}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
 <header>
   <div class="capa">
   <img class="flor e" src="img/flor-esq.jpg" alt=""><img class="flor d" src="img/flor-dir.jpg" alt="">
-  <div class="nomes"><p class="sobre">Missão Selfie</p>
-  <h1>Eliane<span>&amp;</span>Lucas</h1></div>
+  <div class="nomes"><p class="sobre">O casamento de</p>
+  <h1>Eliane<span>&amp;</span>Lucas</h1>
+  <p class="completo">Eliane Borges Porsch<br>Lucas Mateus Harttfeil</p></div>
   <div class="arco"><img src="img/capa.jpg" alt="Eliane e Lucas"></div>
   <div class="acao"><div class="data">Sábado <b>26</b> Dezembro</div>
-  <a class="botao" href="#desafios">Aceitar a missão</a></div>
+  <p class="local">2026 · Ijuí, RS</p>
+  <div class="botoes"><a class="botao" href="#historia">Nossa história</a><a class="botao contorno" href="#missao">Missão Selfie</a></div></div>
   </div>
 </header>
 
-<section class="faixa">
-  <h2>O grande dia</h2><div class="folha"></div>
-  <p>Depois de 8 anos compartilhando a vida, a casa e os sonhos, chegou o momento de celebrar.</p>
+<section class="faixa" id="historia">
+  <h2>Nossa história</h2><div class="folha"></div>
+  <p>Depois de 8 anos compartilhando a vida, a casa, os sonhos, as conquistas e tantos momentos, chegou o momento de celebrar aquilo que o nosso coração já sabe há muito tempo: somos companheiros de uma mesma caminhada.</p>
   <figure class="quadro "><img src="img/lago.jpg" alt="Eliane e Lucas abraçados à beira do lago" loading="lazy" style="object-position:50% 50%"></figure>
-  <div class="relogio" id="relogio"><div><b id="d">0</b><small>dias</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div>
-  <div class="horas"><div><b>18:00</b>Cerimônia<br>MEVAM Ijuí</div><div><b>19:30</b>Jantar<br>Restaurante Confraria</div></div>
+  <p style="margin-top:28px">Agora, diante de Deus e das pessoas que amamos, vamos transformar em casamento a união que já construímos dia após dia.</p>
+  <p style="margin-top:18px">Com amor, alegria e gratidão, convidamos você para celebrar conosco este novo capítulo da nossa história.</p>
 </section>
 
-<section class="escuro"><div class="faixa">
-  <h2>Como participar</h2><div class="folha"></div>
+<div class="par">
+  <figure class="quadro "><img src="img/praia.jpg" alt="Eliane e Lucas de mãos dadas na praia" loading="lazy" style="object-position:50% 70%"></figure>
+  <figure class="quadro "><img src="img/noiva.jpg" alt="Eliane no jardim" loading="lazy" style="object-position:50% 40%"></figure>
+</div>
+
+<section class="faixa">
+  <h2>O grande dia</h2><div class="folha"></div>
+  <div class="relogio" id="relogio"><div><b id="d">0</b><small>dias</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div>
+  <div class="horas"><div><b>18:00</b>Cerimônia<br>MEVAM Ijuí<small>Av. 21 de Abril, 2232<br>Pindorama</small></div><div><b>19:30</b>Jantar<br>Restaurante Confraria<small>Rua Benjamin Constant, 917<br>Centro</small></div></div>
+</section>
+
+<section class="escuro" id="missao"><div class="faixa">
+  <h2>Missão Selfie</h2><div class="folha"></div>
+  <p style="margin-bottom:28px">Agora é com você: ajude os noivos a guardar este dia cumprindo os desafios na festa.</p>
+  <h2 class="menor">Como participar</h2><div class="folha"></div>
   <ol class="passos"><li>Toque no desafio do seu papelzinho</li><li>Faça a selfie caprichando no sorriso</li><li>Envie direto para os noivos, sem precisar de cadastro</li></ol>
 </div></section>
 
@@ -194,11 +220,6 @@ html,body{background-color:#fff;color:#23211a}
   <p id="placar" style="margin-top:30px"></p><div class="barra"><i id="barra"></i></div>
   <div id="lista"></div>
 </section>
-
-<div class="par">
-  <figure class="quadro "><img src="img/praia.jpg" alt="Eliane e Lucas de mãos dadas na praia" loading="lazy" style="object-position:50% 70%"></figure>
-  <figure class="quadro "><img src="img/noiva.jpg" alt="Eliane no jardim" loading="lazy" style="object-position:50% 40%"></figure>
-</div>
 
 <section class="album">
   <h2>Nosso álbum</h2><div class="folha"></div>
