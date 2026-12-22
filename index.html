@@ -172,12 +172,8 @@ html{scroll-behavior:smooth}
 .convite{font-size:23px;line-height:1.5;margin:32px 0 6px}.convite strong{color:var(--oliva)}
 footer{padding-bottom:130px}
 footer .credito{font-size:14px;margin-top:22px}
-/* convite ao toque */
-@keyframes toque{0%{box-shadow:0 0 0 0 rgba(128,96,44,.6)}70%,100%{box-shadow:0 0 0 14px rgba(128,96,44,0)}}
-@keyframes bater{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.botao,header .botoes .botao,label.foto{animation:toque 1.8s infinite,bater 1.8s ease-in-out infinite}
-.carta b{animation:toque 2s infinite}
-.carta:nth-child(2) b{animation-delay:.25s}.carta:nth-child(3) b{animation-delay:.5s}.carta:nth-child(4) b{animation-delay:.75s}
+/* espaço para o dedinho */
+.carta{padding-right:52px}
 </style>
 </head>
 <body>
@@ -386,7 +382,8 @@ for (var i = 0; i < 9; i++) {
   document.body.appendChild(p);
 }
 </script>
-<script src="claro.js?v=6"></script>
-<script src="musica.js?v=6"></script>
+<script src="claro.js?v=7"></script>
+<script src="musica.js?v=7"></script>
+<script src="dedo.js?v=1"></script>
 </body>
 </html>

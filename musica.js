@@ -42,14 +42,12 @@
       c.font = nome * 0.55 + 'px Script, cursive'; c.fillText('&', m, y + 140);
       c.font = nome + 'px Script, cursive'; c.fillText('Lucas', m, y + 214);
       c.fillStyle = '#23211a'; c.font = '600 18px Lora, Georgia, serif'; c.fillText('26 . 12 . 2026', m, y + 262);
-      // botão pulsando, com um anel que se abre
-      var p = ((agora || 0) % 1800) / 1800, k = 1 + 0.05 * Math.sin(p * Math.PI), a = 18 * p;
-      c.save(); c.strokeStyle = 'rgba(128,96,44,' + (0.7 * (1 - p)) + ')'; c.lineWidth = 3;
-      c.beginPath(); c.roundRect(m - 135 - a, y + 292 - a, 270 + 2 * a, 64 + 2 * a, 32 + a); c.stroke();
-      c.translate(m, y + 324); c.scale(k, k);
-      c.fillStyle = '#4a5030'; c.beginPath(); c.roundRect(-135, -32, 270, 64, 32); c.fill();
-      c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Celebrar conosco', 0, 7);
-      c.restore();
+      c.fillStyle = '#4a5030'; c.beginPath(); c.roundRect(m - 135, y + 292, 270, 64, 32); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Celebrar conosco', m, y + 331);
+      // dedinho tocando no botão
+      var toque = Math.abs(Math.sin((agora || 0) / 450)) * 10;
+      c.font = '46px sans-serif'; c.fillText('👆', m + 70, y + 385 + toque);
+      c.fillStyle = '#4a5030'; c.font = '700 17px Lora, Georgia, serif'; c.fillText('Clique aqui', m, y + 424);
     }
     (function animar(agora) { if (capa.parentNode) { pintar(agora); requestAnimationFrame(animar); } })();
     if (document.fonts) { document.fonts.load('40px Script'); document.fonts.load('700 20px Lora'); }
@@ -59,7 +57,6 @@
     };
   }
   telaDeEntrada();
-  if (botao.animate) botao.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 1800, iterations: Infinity });
 
   desenhar(false);
   if (document.fonts) document.fonts.ready.then(function () { desenhar(!som.paused); });
