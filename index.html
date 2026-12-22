@@ -139,7 +139,7 @@ header .botao{animation:pulsar 2.4s ease-in-out 2s infinite}
 @keyframes pulsar{50%{transform:scale(1.06)}}
 .revelar{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .revelar.visto{opacity:1;transform:none}
-.petala{position:fixed;top:-30px;width:15px;height:12px;border-radius:80% 0 80% 0;background:#efd9c6;opacity:.8;pointer-events:none;z-index:5;animation:cair linear infinite}
+.petala{position:fixed;top:-30px;width:18px;height:14px;border-radius:80% 0 80% 0;background:#dfae93;opacity:.9;pointer-events:none;z-index:5;animation:cair linear infinite}
 @keyframes cair{to{transform:translate(70px,110vh) rotate(420deg)}}
 dialog[open]{animation:subir .35s ease}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petala{display:none}.revelar{opacity:1;transform:none}}
@@ -384,6 +384,6 @@ for (var i = 0; i < 9; i++) {
   document.body.appendChild(p);
 }
 </script>
-<script src="claro.js"></script>
+<script src="claro.js?v=4"></script>
 </body>
 </html>
