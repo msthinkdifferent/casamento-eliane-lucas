@@ -162,6 +162,14 @@ html,body{background-color:#fff;color:#23211a}
 #album figcaption{padding:10px 8px 12px;font-size:15px;line-height:1.3}
 #album figcaption b{display:block;font-size:17px;overflow-wrap:anywhere}
 .album{padding:40px 16px;text-align:center}
+/* foto ampliada */
+#album figure{cursor:pointer}
+dialog.vendo{max-width:720px;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+#grande{display:block;width:100%;height:min(64svh,calc(92svh - 250px));object-fit:contain;margin-top:54px;touch-action:pan-y pinch-zoom;user-select:none}
+.legenda{font-size:18px;line-height:1.35;margin:12px 0}
+.legenda b{display:block;font-size:23px;overflow-wrap:anywhere}
+.setas{display:flex;gap:12px;justify-content:center}
+.setas button{flex:1;max-width:230px;font-family:inherit;font-size:19px;font-weight:700;padding:16px 8px;border:2px solid var(--oliva);border-radius:40px;background:none;color:var(--oliva);cursor:pointer}
 /* capa do casamento */
 .completo{font-size:15px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;margin-top:14px}
 .local{font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
@@ -244,7 +252,7 @@ footer .credito{font-size:14px;margin-top:22px}
   <h2>Missão Selfie</h2><div class="folha"></div>
   <p style="margin-bottom:28px">Vem participar com a gente! Queremos ver a festa pelos seus olhos, com muitas selfies e muitos sorrisos.</p>
   <h2 class="menor">Como participar</h2><div class="folha"></div>
-  <ol class="passos"><li>Toque no desafio do seu papelzinho</li><li>Faça a selfie caprichando no sorriso</li><li>Envie direto para os noivos, sem precisar de cadastro</li></ol>
+  <ol class="passos"><li>Capriche na pose</li><li>Sorria</li><li>Envie as fotos para o site, sem precisar de cadastro</li></ol>
 </div></section>
 
 <section class="enfeitada faixa" id="desafios">
@@ -282,6 +290,14 @@ footer .credito{font-size:14px;margin-top:22px}
   <button class="fechar" type="button" aria-label="Fechar">×</button>
   <p class="sobre" id="numero"></p>
   <p id="titulo"></p>
+  <div id="visor" hidden>
+    <img id="grande" alt="" draggable="false">
+    <p class="legenda"><b id="quem"></b><span id="qual"></span></p>
+    <div class="setas" id="setas">
+      <button type="button" id="anterior">‹ Anterior</button>
+      <button type="button" id="proxima">Próxima ›</button>
+    </div>
+  </div>
   <form id="form">
     <input type="text" id="nome" maxlength="60" placeholder="Seu nome" autocomplete="name">
     <label class="foto" for="arquivo" id="rotulo">📷 Tirar a selfie agora</label>
@@ -335,11 +351,54 @@ function abrir(n, texto) {
     $('bloqueio').textContent = 'Ainda não começou! Os desafios abrem dia 26, às 18h ♥';
     return $('contagem').scrollIntoView({ block: 'center' });
   }
-  atual = n; limpar(); $('status').textContent = '';
+  atual = n; limpar(); modo(false); $('status').textContent = '';
   $('numero').textContent = 'Desafio ' + n; $('titulo').textContent = texto;
   $('janela').showModal();
 }
 document.querySelector('.fechar').onclick = function () { $('janela').close(); };
+
+// foto do álbum ampliada (usa a mesma janela do envio)
+var vendo = null;
+function miniatura(id, largura) { return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + largura; }
+function modo(ver) {
+  $('janela').classList.toggle('vendo', ver);
+  $('visor').hidden = !ver;
+  $('numero').hidden = $('titulo').hidden = $('form').hidden = ver;
+}
+function ampliar(fig) {
+  vendo = fig; modo(true);
+  var grande = $('grande'), nitida = new Image();
+  grande.src = miniatura(fig.dataset.id, 600); grande.alt = fig.querySelector('img').alt;
+  nitida.onload = function () { if (vendo === fig) grande.src = nitida.src; }; // troca pela versão maior
+  nitida.src = miniatura(fig.dataset.id, 1600);
+  $('quem').textContent = fig.querySelector('b').textContent;
+  $('qual').textContent = fig.dataset.desafio;
+  $('setas').hidden = $('album').children.length < 2;
+  if (!$('janela').open) $('janela').showModal();
+}
+function passar(lado) {
+  var fotos = Array.prototype.slice.call($('album').children), i = fotos.indexOf(vendo);
+  if (fotos.length) ampliar(fotos[(i + lado + fotos.length) % fotos.length]);
+}
+$('anterior').onclick = function () { passar(-1); };
+$('proxima').onclick = function () { passar(1); };
+var inicio = null; // arrastar o dedo para o lado também passa a foto
+$('grande').onpointerdown = function (e) { inicio = e.clientX; };
+$('grande').onpointerup = function (e) {
+  if (inicio !== null && Math.abs(e.clientX - inicio) > 50) passar(e.clientX < inicio ? 1 : -1);
+  inicio = null;
+};
+document.addEventListener('keydown', function (e) {
+  if (!vendo) return;
+  if (e.key === 'ArrowLeft') passar(-1);
+  if (e.key === 'ArrowRight') passar(1);
+});
+$('janela').addEventListener('close', function () { vendo = null; });
+$('janela').addEventListener('click', function (e) { // tocar fora da foto fecha
+  if (e.target !== this || !vendo) return;
+  var r = this.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.close();
+});
 
 $('arquivo').onchange = $('galeria').onchange = function () {
   if (!this.files[0]) return;
@@ -403,12 +462,16 @@ function carregarAlbum() {
       var fig = document.createElement('figure'), img = new Image(), cap = document.createElement('figcaption'), b = document.createElement('b');
       var desafio = cartas[f.desafio] ? cartas[f.desafio].querySelector('span').textContent : 'Desafio ' + f.desafio;
       img.loading = 'lazy'; img.alt = 'Selfie de ' + f.nome;
-      img.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(f.id) + '&sz=w600';
+      img.src = miniatura(f.id, 600);
       b.textContent = f.nome; cap.append(b, desafio); fig.append(img, cap);
+      fig.dataset.id = f.id; fig.dataset.desafio = desafio;
+      fig.tabIndex = 0; fig.setAttribute('role', 'button');
+      fig.onclick = function () { ampliar(fig); };
+      fig.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ampliar(fig); } };
       $('album').prepend(fig); naTela[f.id] = fig;
     });
     Object.keys(naTela).forEach(function (id) { if (!atuais[id]) { naTela[id].remove(); delete naTela[id]; } });
-    if (r.fotos.length) $('vazio').textContent = 'As selfies da festa';
+    if (r.fotos.length) $('vazio').textContent = 'Toque em uma foto para ver maior';
   }).catch(function () {});
 }
 carregarAlbum(); setInterval(function () { if (!document.hidden) carregarAlbum(); }, 30000);
