@@ -309,6 +309,7 @@ function ler(k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || pa
 function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
 var atual = 0, cartas = [], total = 0;
+var TESTE = /[?&]teste=1/.test(location.search); // libera o envio para testar antes da data
 grupos.forEach(function (g) {
   var h = document.createElement('h3'); h.textContent = g[0];
   var grade = document.createElement('div'); grade.className = 'grade';
@@ -327,7 +328,7 @@ function limpar() {
   $('previa').hidden = true; $('rotulo').textContent = '📷 Tirar ou escolher a selfie';
 }
 function abrir(n, texto) {
-  if (new Date() < ABRE) {
+  if (!TESTE && new Date() < ABRE) {
     $('bloqueio').textContent = 'Ainda não começou! Os desafios abrem dia 26, às 18h ♥';
     return $('contagem').scrollIntoView({ block: 'center' });
   }
@@ -356,7 +357,7 @@ $('form').onsubmit = function (e) {
   var falhou = function () { $('enviar').disabled = false; aviso('Não foi possível enviar. Confira a internet e tente de novo.'); };
   leitor.onerror = falhou;
   leitor.onload = function () {
-    fetch(URL_ENVIO, { method: 'POST', body: JSON.stringify({ nome: nome, desafio: n, tipo: f.type, arquivo: f.name, dados: leitor.result.split(',')[1] }) })
+    fetch(URL_ENVIO, { method: 'POST', body: JSON.stringify({ nome: nome, desafio: n, tipo: f.type, arquivo: f.name, dados: leitor.result.split(',')[1], teste: TESTE }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.ok) throw new Error();
@@ -378,18 +379,18 @@ function mostrar(t, p) {
 function contar() {
   var t = festa - new Date(), a = ABRE - new Date();
   var previa = /[?&]previa=1/.test(location.search); // ?previa=1 mostra os avisos antes da data
-  var chegou = previa || new Date() >= DIA, liberado = previa || a <= 0;
+  var chegou = previa || new Date() >= DIA, liberado = previa || TESTE || a <= 0;
   if ($('chegou').hidden === chegou) { $('chegou').hidden = !chegou; $('antes').hidden = chegou; }
   if (!chegou) mostrar(t, '');
   if ($('contagem').hidden !== liberado) $('contagem').hidden = liberado;
   if ($('liberado').hidden === liberado) $('liberado').hidden = !liberado;
-  $('lista').classList.toggle('trancado', a > 0);
+  $('lista').classList.toggle('trancado', a > 0 && !TESTE);
   if (a > 0) mostrar(a, 'a');
 }
 
 var naTela = {};
 function carregarAlbum() {
-  fetch(URL_ENVIO).then(function (r) { return r.json(); }).then(function (r) {
+  fetch(URL_ENVIO + (TESTE ? '?teste=1' : '')).then(function (r) { return r.json(); }).then(function (r) {
     if (!r.ok) return;
     var atuais = {};
     r.fotos.slice().reverse().forEach(function (f) {
