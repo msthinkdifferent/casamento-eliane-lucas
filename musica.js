@@ -61,7 +61,6 @@
       c.fillStyle = '#4a5030'; c.beginPath(); c.roundRect(m - 135, y + 292, 270, 64, 32); c.fill();
       c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Celebrar conosco', m, y + 331);
       cursorMouse(c, m + 98, y + 336, 2, agora || 0);
-      c.fillStyle = '#80602c'; c.font = '700 17px Lora, Georgia, serif'; c.fillText('Clique aqui', m, y + 396);
     }
     (function animar(agora) { if (capa.parentNode) { pintar(agora); requestAnimationFrame(animar); } })();
     if (document.fonts) { document.fonts.load('40px Script'); document.fonts.load('700 20px Lora'); }
