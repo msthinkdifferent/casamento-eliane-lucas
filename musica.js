@@ -24,6 +24,22 @@
     if (document.hidden) som.pause(); else if (querTocar) som.play().catch(function () {});
   });
   // Tela de entrada: o toque libera o som em qualquer navegador.
+  // cursor do mouse que "clica": seta branca com contorno escuro e risquinhos no clique
+  function cursorMouse(c, x, y, e, agora) {
+    var p = (agora % 1300) / 1300, aperta = p < 0.25 ? Math.sin(p / 0.25 * Math.PI) : 0;
+    var longe = p < 0.25 ? 0 : Math.sin((p - 0.25) / 0.75 * Math.PI) * 5;
+    c.save(); c.translate(x + longe, y + longe); c.scale(e * (1 - 0.12 * aperta), e * (1 - 0.12 * aperta));
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.beginPath();
+    [[0, 0], [0, 17], [4.2, 13.2], [7.2, 20], [10.4, 18.6], [7.4, 12], [12.6, 11.6]].forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); });
+    c.closePath(); c.fillStyle = '#fff'; c.strokeStyle = '#23211a'; c.lineWidth = 1.6; c.fill(); c.stroke();
+    if (p < 0.4) { // risquinhos do clique
+      c.strokeStyle = '#b8862f'; c.lineWidth = 1.8; c.beginPath();
+      c.moveTo(-3, -2); c.lineTo(-7, -4); c.moveTo(1, -4); c.lineTo(0, -8.5); c.moveTo(-4, 3); c.lineTo(-8.5, 4);
+      c.stroke();
+    }
+    c.restore();
+  }
   function telaDeEntrada() {
     var capa = document.createElement('button'), t = document.createElement('canvas'), raiz = document.documentElement;
     capa.type = 'button'; capa.id = 'abrir'; capa.setAttribute('aria-label', 'Celebrar conosco');
@@ -44,10 +60,8 @@
       c.fillStyle = '#23211a'; c.font = '600 18px Lora, Georgia, serif'; c.fillText('26 . 12 . 2026', m, y + 262);
       c.fillStyle = '#4a5030'; c.beginPath(); c.roundRect(m - 135, y + 292, 270, 64, 32); c.fill();
       c.fillStyle = '#fff'; c.font = '700 21px Lora, Georgia, serif'; c.fillText('Celebrar conosco', m, y + 331);
-      // dedinho tocando no botão
-      var toque = Math.abs(Math.sin((agora || 0) / 450)) * 10;
-      c.font = '46px sans-serif'; c.fillText('👆', m + 70, y + 385 + toque);
-      c.fillStyle = '#4a5030'; c.font = '700 17px Lora, Georgia, serif'; c.fillText('Clique aqui', m, y + 424);
+      cursorMouse(c, m + 98, y + 336, 2, agora || 0);
+      c.fillStyle = '#80602c'; c.font = '700 17px Lora, Georgia, serif'; c.fillText('Clique aqui', m, y + 396);
     }
     (function animar(agora) { if (capa.parentNode) { pintar(agora); requestAnimationFrame(animar); } })();
     if (document.fonts) { document.fonts.load('40px Script'); document.fonts.load('700 20px Lora'); }
