@@ -1,6 +1,6 @@
 // Botão da música. É desenhado em <canvas> para continuar claro no Samsung Internet.
 (function () {
-  var som = new Audio('musica.mp3'); som.loop = true; som.preload = 'none'; som.volume = 0.6;
+  var som = new Audio('musica.mp3?v=2'); som.loop = true; som.preload = 'none'; som.volume = 0.6;
   var botao = document.createElement('button'), tela = document.createElement('canvas');
   botao.type = 'button'; botao.id = 'musica';
   botao.style.cssText = 'position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;border:0;padding:0;background:none;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent';
