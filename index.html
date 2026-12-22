@@ -188,10 +188,11 @@ html{scroll-behavior:smooth}
 .liberado-frase{font-size:23px;font-weight:700;margin-bottom:14px}
 /* ramos de flores nas laterais, sempre atrás do texto e encostados na borda da tela */
 .enfeitada{position:relative;isolation:isolate}
-.ramo{position:absolute;top:0;width:clamp(108px,21vw,290px);height:auto;z-index:-1;pointer-events:none}
-.ramo.e{left:calc(50% - 50vw - 22px)}
-.ramo.d{right:calc(50% - 50vw - 22px)}
+.ramo{position:absolute;top:0;width:clamp(72px,13vw,200px);height:auto;z-index:-1;pointer-events:none}
+.ramo.e{left:calc(50% - 50vw - 12px)}
+.ramo.d{right:calc(50% - 50vw - 12px)}
 .par .ramo{grid-column:auto}
+@media (max-width:699px){.ramo{opacity:.8}.ramo.e{left:calc(50% - 50vw - 34px)}.ramo.d{right:calc(50% - 50vw - 34px)}}
 @media (max-width:899px){.ramo.largo{display:none}}
 footer{padding-bottom:130px}
 footer .credito{font-size:14px;margin-top:22px}
@@ -212,7 +213,7 @@ footer .credito{font-size:14px;margin-top:22px}
 </header>
 
 <section class="enfeitada faixa" id="historia">
-  <img class="ramo d" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588"><img class="ramo e largo" src="img/ramo-esq.webp" alt="" aria-hidden="true" width="446" height="588" style="top:52%">
+  <img class="ramo d" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654"><img class="ramo e largo" src="img/folhas-esq.webp" alt="" aria-hidden="true" width="247" height="654" style="top:52%">
   <h2>Nossa história</h2><div class="folha"></div>
   <p>Depois de 8 anos compartilhando a vida, a casa, os sonhos, as conquistas e tantos momentos, chegou o momento de celebrar aquilo que o nosso coração já sabe há muito tempo: somos companheiros de uma mesma caminhada.</p>
   <figure class="quadro "><img src="img/lago.jpg" alt="Eliane e Lucas abraçados à beira do lago" loading="lazy" style="object-position:50% 50%"></figure>
@@ -221,13 +222,13 @@ footer .credito{font-size:14px;margin-top:22px}
 </section>
 
 <div class="enfeitada par">
-  <img class="ramo d largo" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588" style="top:20%">
+  <img class="ramo d largo" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654" style="top:20%">
   <figure class="quadro "><img src="img/praia.jpg" alt="Eliane e Lucas de mãos dadas na praia" loading="lazy" style="object-position:50% 70%"></figure>
   <figure class="quadro "><img src="img/noiva.jpg" alt="Eliane no jardim" loading="lazy" style="object-position:50% 40%"></figure>
 </div>
 
 <section class="enfeitada faixa">
-  <img class="ramo e" src="img/ramo-esq.webp" alt="" aria-hidden="true" width="446" height="588"><img class="ramo d" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588">
+  <img class="ramo e" src="img/folhas-esq.webp" alt="" aria-hidden="true" width="247" height="654"><img class="ramo d" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654">
   <div id="antes"><h2>O grande dia</h2><div class="folha"></div>
   <div class="relogio" id="relogio"><div><b id="d">0</b><small>dias</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div></div>
   <div class="chegou" id="chegou" hidden><div>
@@ -239,7 +240,7 @@ footer .credito{font-size:14px;margin-top:22px}
 </section>
 
 <section class="enfeitada escuro" id="missao">
-  <img class="ramo e" src="img/ramo-esq.webp" alt="" aria-hidden="true" width="446" height="588"><img class="ramo d" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588"><div class="faixa">
+  <img class="ramo e" src="img/folhas-esq.webp" alt="" aria-hidden="true" width="247" height="654"><img class="ramo d" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654"><div class="faixa">
   <h2>Missão Selfie</h2><div class="folha"></div>
   <p style="margin-bottom:28px">Vem participar com a gente! Queremos ver a festa pelos seus olhos, com muitas selfies e muitos sorrisos.</p>
   <h2 class="menor">Como participar</h2><div class="folha"></div>
@@ -247,7 +248,7 @@ footer .credito{font-size:14px;margin-top:22px}
 </div></section>
 
 <section class="enfeitada faixa" id="desafios">
-  <img class="ramo e" src="img/ramo-esq.webp" alt="" aria-hidden="true" width="446" height="588"><img class="ramo d" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588"><img class="ramo d largo" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588" style="top:36%"><img class="ramo e largo" src="img/ramo-esq.webp" alt="" aria-hidden="true" width="446" height="588" style="top:68%">
+  <img class="ramo e" src="img/folhas-esq.webp" alt="" aria-hidden="true" width="247" height="654"><img class="ramo d" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654"><img class="ramo d largo" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654" style="top:36%"><img class="ramo e largo" src="img/folhas-esq.webp" alt="" aria-hidden="true" width="247" height="654" style="top:68%">
   <h2>Os desafios</h2><div class="folha"></div>
   <figure class="quadro reto"><img src="img/dunas.jpg" alt="Selfie dos noivos nas dunas" loading="lazy" style="object-position:50% 60%"><figcaption>Inspire-se na selfie dos noivos!</figcaption></figure>
   <div class="contagem" id="contagem" hidden><p class="aviso">Os desafios começam em</p>
@@ -264,14 +265,14 @@ footer .credito{font-size:14px;margin-top:22px}
 </section>
 
 <section class="enfeitada album">
-  <img class="ramo d" src="img/ramo-dir.webp" alt="" aria-hidden="true" width="446" height="588">
+  <img class="ramo d" src="img/folhas-dir.webp" alt="" aria-hidden="true" width="247" height="654">
   <h2>Nosso álbum</h2><div class="folha"></div>
   <p id="vazio" style="margin-bottom:20px">As selfies aparecem aqui a partir do dia 26, às 18h.</p>
   <div id="album"></div>
 </section>
 
 <footer class="enfeitada">
-  <img class="ramo e" src="img/ramo-esq.webp" alt="" aria-hidden="true" width="446" height="588">
+  <img class="ramo e" src="img/folhas-esq.webp" alt="" aria-hidden="true" width="247" height="654">
   <p>“Pois nada é impossível para Deus”<br>Lucas 1:37</p>
   <p class="ass">Eliane &amp; Lucas</p>
   <p class="credito">Música: “Someday”, de Jonny Easton</p>
