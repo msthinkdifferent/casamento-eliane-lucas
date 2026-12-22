@@ -174,7 +174,21 @@
       var c = preparar(telaJanela, w, h), r = janela.getBoundingClientRect();
       c.clearRect(0, 0, w, h);
       pintar(c, janela, -r.left, -r.top + janela.scrollTop, -1e5, 1e5);
+      aneis(c, janela.querySelectorAll('.botao, label.foto'), -r.left, -r.top + janela.scrollTop, performance.now());
+      agendar(); // mantém o anel dos botões em movimento
     }
+  }
+
+  // anel que se abre em volta do que é para tocar
+  function aneis(c, alvos, ox, oy, agora) {
+    Array.prototype.forEach.call(alvos, function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (!r.width || r.bottom < -20 || r.top > innerHeight + 20) return;
+      var p = (agora / 1900 + (i % 5) * 0.15) % 1, a = 14 * p;
+      var raio = el.tagName === 'B' ? r.width / 2 : Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 14, r.height / 2);
+      c.strokeStyle = 'rgba(128,96,44,' + (0.7 * (1 - p)) + ')'; c.lineWidth = 3;
+      caixa(c, r.left + ox - a, r.top + oy - a, r.width + 2 * a, r.height + 2 * a, raio + a); c.stroke();
+    });
   }
 
   var agendado = false;
@@ -216,6 +230,7 @@
     if (ceu.width !== Math.ceil(w * escala) || ceu.height !== Math.ceil(h * escala)) preparar(ceu, w, h);
     var c = ceu.getContext('2d'); c.setTransform(escala, 0, 0, escala, 0, 0); c.clearRect(0, 0, w, h);
     c.fillStyle = 'rgba(223,174,147,.92)';
+    if (!janela.open) aneis(c, corpo.querySelectorAll('header .botao, .carta b'), 0, 0, agora || 0);
     petalas.forEach(function (p) {
       var t = ((agora || 0) / 1000 / p.dura + p.fase) % 1;
       c.save(); c.translate(p.x * w + 70 * t, -30 + (h * 1.1) * t); c.rotate(t * 420 * Math.PI / 180);
