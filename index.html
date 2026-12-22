@@ -170,6 +170,12 @@ h2.menor{font-size:25px}
 .capa .acao{text-align:center}
 html{scroll-behavior:smooth}
 .convite{font-size:23px;line-height:1.5;margin:32px 0 6px}.convite strong{color:var(--oliva)}
+/* no dia 26 o relógio dá lugar a esta mensagem */
+.chegou{max-width:420px;margin:0 auto;padding:8px;border:1px solid var(--ouro);border-radius:220px 220px 22px 22px}
+.chegou>div{padding:48px 18px 38px;border:1px solid var(--linha);border-radius:212px 212px 16px 16px;background:#fffdf9}
+.chegou .coracao{font-size:34px;line-height:1;color:var(--ouro)}
+.chegou h2.chegou-titulo{font:400 clamp(54px,16vw,72px)/1.12 Script,cursive;color:var(--ouro);margin:16px 0 22px}
+.chegou-texto{font-size:21px;line-height:1.6;color:var(--oliva);font-weight:600}
 footer{padding-bottom:130px}
 footer .credito{font-size:14px;margin-top:22px}
 </style>
@@ -202,8 +208,13 @@ footer .credito{font-size:14px;margin-top:22px}
 </div>
 
 <section class="faixa">
-  <h2>O grande dia</h2><div class="folha"></div>
-  <div class="relogio" id="relogio"><div><b id="d">0</b><small>dias</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div>
+  <div id="antes"><h2>O grande dia</h2><div class="folha"></div>
+  <div class="relogio" id="relogio"><div><b id="d">0</b><small>dias</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div></div>
+  <div class="chegou" id="chegou" hidden><div>
+    <p class="coracao" aria-hidden="true">♥&#xFE0E;</p>
+    <h2 class="chegou-titulo">Chegou o<br>grande dia!</h2><div class="folha"></div>
+    <p class="chegou-texto">É hoje que o nosso<br>“sim” vira festa.<br>Que bom ter você<br>com a gente!</p>
+  </div></div>
   <div class="horas"><div><b>18:00</b>Cerimônia<br>MEVAM Ijuí<small>Av. 21 de Abril, 2232<br>Pindorama</small></div><div><b>19:30</b>Jantar<br>Restaurante Confraria<small>Rua Benjamin Constant, 917<br>Centro</small></div></div>
 </section>
 
@@ -334,7 +345,9 @@ function mostrar(t, p) {
 }
 function contar() {
   var t = festa - new Date(), a = ABRE - new Date();
-  if (t <= 0) $('relogio').hidden = true; else mostrar(t, '');
+  var chegou = a <= 0 || /[?&]previa=1/.test(location.search); // ?previa=1 mostra antes da data
+  if ($('chegou').hidden === chegou) { $('chegou').hidden = !chegou; $('antes').hidden = chegou; }
+  if (!chegou) mostrar(t, '');
   $('contagem').hidden = a <= 0;
   $('lista').classList.toggle('trancado', a > 0);
   if (a > 0) mostrar(a, 'a');
