@@ -7,13 +7,36 @@ var ABRE = new Date('2026-12-26T18:00:00-03:00');
 // Teste antes da data (link com ?teste=1). Depois deste momento o teste fecha sozinho.
 var TESTE_ATE = new Date('2026-12-22T23:59:00-03:00');
 
+// Mesmos textos e mesma ordem dos desafios do site: vão no nome do arquivo
+var DESAFIOS = [
+  'Selfie com os noivos',
+  'Selfie brindando com os noivos',
+  'Selfie fazendo careta com os noivos',
+  'Selfie com os noivos fazendo coração com as mãos',
+  'Selfie bebendo alguma coisa',
+  'Selfie brindando com alguém que você acabou de conhecer',
+  'Selfie com o seu doce favorito',
+  'Selfie dando aquela mordida no bolo ou no docinho',
+  'Selfie com a sua mesa inteira',
+  'Selfie com o convidado mais novo da festa',
+  'Selfie com alguém vestindo a mesma cor que você',
+  'Selfie com alguém da família dos noivos',
+  'Selfie com quem te acompanha na festa',
+  'Selfie na pista fazendo sua melhor pose de dança',
+  'Selfie com a galera cantando junto',
+  'Selfie pulando com os amigos',
+  'Selfie mandando um beijo para os noivos',
+  'Selfie com a decoração que você mais gostou',
+  'Selfie com seu sorriso mais emocionado'
+];
+
 // Lista as selfies para o álbum do site
 function doGet(e) {
   var vendoTeste = !!(e && e.parameter && e.parameter.teste);
   var fotos = [], arquivos = pasta_().getFiles();
   while (arquivos.hasNext()) {
     var f = arquivos.next();
-    var m = f.getName().match(/^(.+) - Desafio (\d\d) - \d\d-\d\d-\d\d\.\w+$/);
+    var m = f.getName().match(/^(.+?) - Desafio (\d\d)(?: - .+)? - \d\d-\d\d-\d\d\.\w+$/);
     if (!m || (!vendoTeste && m[1].indexOf('TESTE ') === 0)) continue;
     if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) liberar_(f);
     fotos.push({ id: f.getId(), nome: m[1], desafio: Number(m[2]), quando: f.getDateCreated().getTime() });
@@ -64,7 +87,7 @@ function salvarFoto(envio) {
 
   var ext = (String(envio.arquivo).match(/\.[A-Za-z0-9]{2,5}$/) || ['.jpg'])[0];
   var hora = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'HH-mm-ss');
-  var titulo = (teste ? 'TESTE ' : '') + nome + ' - Desafio ' + ('0' + numero).slice(-2) + ' - ' + hora + ext;
+  var titulo = (teste ? 'TESTE ' : '') + nome + ' - Desafio ' + ('0' + numero).slice(-2) + ' - ' + DESAFIOS[numero - 1] + ' - ' + hora + ext;
   liberar_(pasta_().createFile(Utilities.newBlob(bytes, tipo, titulo)));
   return true;
 }
