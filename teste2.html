@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light"><meta name="robots" content="noindex"><title>Teste de cores 2</title>
+<style>
+:root{color-scheme:only light}
+body{margin:0;padding:12px 16px;background:#fff;color:#23211a;font:700 20px/1.5 Georgia,serif;text-align:center}
+p{margin:6px 0}
+.c{border:2px solid #80602c;border-radius:14px;overflow:hidden;height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+canvas,svg{width:100%;height:100%;display:block}
+.letra span{background:url(img/tinta.png);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(#fff,#fff)}
+.sombra{box-shadow:inset 0 0 0 400px #fff}
+</style></head><body>
+<p>Teste 5</p><div class="c"><canvas id="cv" width="680" height="260"></canvas></div>
+<p>Teste 6</p><div class="c"><svg viewBox="0 0 340 130" preserveAspectRatio="none"><rect width="340" height="130" fill="#fff"/><text x="170" y="72" text-anchor="middle" fill="#23211a" font-size="24">Selfie com os noivos</text></svg></div>
+<p>Teste 7</p><div class="c letra grad"><span>Selfie com os noivos</span></div>
+<p>Teste 8</p><div class="c letra sombra"><span>Selfie com os noivos</span></div>
+<script>
+var x=document.getElementById('cv').getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,680,260);x.fillStyle='#23211a';x.font='bold 48px Georgia,serif';x.textAlign='center';x.fillText("Selfie com os noivos",340,148);
+</script></body></html>
